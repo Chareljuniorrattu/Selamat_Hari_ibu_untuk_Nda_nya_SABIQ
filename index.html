@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Hari Ibu, Bunda Siti Masitoh — dari Sabiq &amp; Ayah</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka, Caveat, & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            darkchoco: '#2C1810',
+            milkchoco: '#4E2A1A',
+            cocoachoco: '#6F4E37',
+            caramel: '#C69C6D',
+            mocha: '#D7BFA9',
+            cream: '#FFF8F0',
+            warmcream: '#F5E6D3',
+          },
+          fontFamily: {
+            display: ['"Fredoka"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Quicksand"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Cozy Chocolate Background */
+    body {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(198, 156, 109, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(111, 78, 55, 0.28) 0%, transparent 42%),
+        linear-gradient(155deg, #2C1810 0%, #4E2A1A 45%, #3B2014 100%);
+      color: #FFF8F0;
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Floating Canvas */
+    #chocoCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Celebratory Burst Canvas */
+    #burstCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Splash Screen Overlay */
+    #splash-screen {
+      background: radial-gradient(circle at center, #5c3422 0%, #2C1810 75%);
+      transition: opacity 0.85s ease, visibility 0.85s ease, transform 0.85s ease;
+    }
+    #splash-screen.hidden-splash {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    /* Cute Waving / Swaying Bear Animation */
+    @keyframes bear-sway {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-6px); }
+    }
+    .animate-bear-sway {
+      animation: bear-sway 3.2s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes wave-arm {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-22deg); }
+    }
+    .animate-wave-arm {
+      animation: wave-arm 1.4s ease-in-out infinite;
+      transform-origin: 72px 68px;
+    }
+
+    @keyframes mickey-float {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+    .animate-mickey-float {
+      animation: mickey-float 4.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-choco {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(198, 156, 109, 0.55); }
+      50% { box-shadow: 0 0 0 14px rgba(198, 156, 109, 0); }
+    }
+    .animate-pulse-choco {
+      animation: pulse-choco 2.2s infinite;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 7s linear infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Chocolate Scrapbook Card */
+    .scrapbook-card {
+      background: #FFF8F0;
+      color: #2C1810;
+      border-radius: 18px;
+      padding: 12px 12px 22px 12px;
+      border: 3px solid #C69C6D;
+      box-shadow: 0 14px 32px rgba(20, 10, 5, 0.45), 0 0 0 5px #4E2A1A;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .scrapbook-card:hover {
+      transform: translateY(-10px) rotate(var(--hover-tilt, 1.5deg)) scale(1.03);
+      box-shadow: 0 24px 48px rgba(10, 5, 2, 0.6), 0 0 0 5px #C69C6D;
+      z-index: 10;
+    }
+    .scrapbook-card img {
+      transition: transform 0.55s ease;
+    }
+    .scrapbook-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Washi Tape Decoration */
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 92px;
+      height: 22px;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(198, 156, 109, 0.85),
+        rgba(198, 156, 109, 0.85) 8px,
+        rgba(245, 230, 211, 0.85) 8px,
+        rgba(245, 230, 211, 0.85) 16px
+      );
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      z-index: 5;
+    }
+
+    /* Letter Paper on Chocolate Board */
+    .choco-letter-board {
+      background: #4E2A1A;
+      border-radius: 28px;
+      padding: 14px;
+      border: 2px dashed rgba(198, 156, 109, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .choco-letter-paper {
+      background: linear-gradient(180deg, #FFF8F0 0%, #F5E6D3 100%);
+      color: #2C1810;
+      border-radius: 20px;
+      border: 2px solid #C69C6D;
+    }
+
+    /* Toast Message */
+    #hug-toast {
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="relative min-h-screen selection:bg-caramel/40 selection:text-darkchoco">
+
+  <!-- Background Floating Choco Chips, Hearts & Mickey Ears Canvas -->
+  <canvas id="chocoCanvas" aria-hidden="true"></canvas>
+
+  <!-- Celebratory Burst Canvas -->
+  <canvas id="burstCanvas" aria-hidden="true"></canvas>
+
+  <!-- HTML5 Background Audio: Afgan & Raisa - Percayalah -->
+  <audio id="bgMusic" src="percayalah.mp3" loop preload="auto"></audio>
+
+  <!-- 1. SPLASH SCREEN: KOTAK KADO COKLAT MANIS -->
+  <div id="splash-screen" class="fixed inset-0 z-50 flex items-center justify-center p-5 text-center">
+    <div class="relative max-w-md w-full bg-cream text-darkchoco rounded-[32px] p-8 sm:p-10 shadow-2xl border-4 border-caramel">
+      <!-- Mickey Mouse Silhouette Corner Badge -->
+      <div class="absolute -top-6 -left-5 animate-mickey-float" aria-hidden="true">
+        <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 100 100">
+          <circle cx="26" cy="28" r="18" fill="#2C1810"/>
+          <circle cx="74" cy="28" r="18" fill="#2C1810"/>
+          <circle cx="50" cy="58" r="28" fill="#2C1810"/>
+          <!-- Caramel Bow -->
+          <polygon points="50,35 34,25 34,45" fill="#C69C6D"/>
+          <polygon points="50,35 66,25 66,45" fill="#C69C6D"/>
+          <circle cx="50" cy="35" r="6" fill="#F5E6D3"/>
+        </svg>
+      </div>
+
+      <!-- Cute Teddy Bear SVG -->
+      <div class="flex justify-center mb-3">
+        <svg class="w-28 h-28 animate-bear-sway drop-shadow-md" viewBox="0 0 120 120">
+          <!-- Ears -->
+          <circle cx="34" cy="32" r="14" fill="#6F4E37"/>
+          <circle cx="34" cy="32" r="8" fill="#D7BFA9"/>
+          <circle cx="86" cy="32" r="14" fill="#6F4E37"/>
+          <circle cx="86" cy="32" r="8" fill="#D7BFA9"/>
+          <!-- Waving Right Arm -->
+          <g class="animate-wave-arm">
+            <ellipse cx="90" cy="72" rx="11" ry="18" transform="rotate(-35 90 72)" fill="#6F4E37"/>
+          </g>
+          <!-- Left Arm -->
+          <ellipse cx="30" cy="78" rx="11" ry="17" transform="rotate(25 30 78)" fill="#6F4E37"/>
+          <!-- Body -->
+          <ellipse cx="60" cy="86" rx="28" ry="24" fill="#6F4E37"/>
+          <ellipse cx="60" cy="88" rx="16" ry="14" fill="#D7BFA9"/>
+          <!-- Little Heart on Belly -->
+          <path d="M60 94l-4-3.8c-2.5-2.3-4.2-4-4.2-6 0-1.7 1.3-3 3-3 1 0 1.9.5 2.5 1.2h5.4c.6-.7 1.5-1.2 2.5-1.2 1.7 0 3 1.3 3 3 0 2-1.7 3.7-4.2 6L60 94z" fill="#C69C6D" opacity="0.9"/>
+          <!-- Head -->
+          <circle cx="60" cy="48" r="26" fill="#6F4E37"/>
+          <!-- Muzzle -->
+          <ellipse cx="60" cy="56" rx="12" ry="9" fill="#F5E6D3"/>
+          <!-- Nose & Smile -->
+          <ellipse cx="60" cy="53" rx="4.5" ry="3.2" fill="#2C1810"/>
+          <path d="M55 58 Q60 63 65 58" stroke="#2C1810" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Eyes -->
+          <circle cx="50" cy="44" r="3.4" fill="#2C1810"/>
+          <circle cx="49" cy="43" r="1.1" fill="#FFF8F0"/>
+          <circle cx="70" cy="44" r="3.4" fill="#2C1810"/>
+          <circle cx="69" cy="43" r="1.1" fill="#FFF8F0"/>
+          <!-- Cheeks -->
+          <circle cx="43" cy="53" r="3.5" fill="#C69C6D" opacity="0.55"/>
+          <circle cx="77" cy="53" r="3.5" fill="#C69C6D" opacity="0.55"/>
+        </svg>
+      </div>
+
+      <p class="text-[11px] uppercase tracking-[0.22em] text-cocoachoco font-bold mb-1">
+        22 Desember 2026 &bull; Hari Ibu
+      </p>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-darkchoco leading-tight mb-2">
+        Untuk Bunda Tersayang
+      </h1>
+      <p class="font-hand text-2xl sm:text-3xl text-cocoachoco font-bold mb-6">
+        Dari Sabiq (8 Bulan) &amp; Ayah
+      </p>
+
+      <button id="open-gift-btn" class="animate-pulse-choco w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-milkchoco via-cocoachoco to-milkchoco text-cream font-display font-semibold text-base shadow-xl border-2 border-caramel hover:scale-105 active:scale-95 transition-transform duration-300 flex items-center justify-center gap-2 mx-auto cursor-pointer">
+        <span>Buka Kado dari Sabiq &amp; Ayah</span>
+        <span aria-hidden="true">🧸</span>
+      </button>
+      <p class="text-[11px] text-cocoachoco/80 mt-4 font-medium">
+        ♫ Otomatis memutar: Percayalah — Afgan &amp; Raisa
+      </p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="relative z-10 w-full">
+
+    <!-- 2. HERO SECTION -->
+    <header class="min-h-[88vh] flex flex-col items-center justify-center px-6 py-16 text-center">
+      <div class="reveal max-w-3xl mx-auto">
+        <!-- Decorative Mickey Ears + Ribbon -->
+        <div class="flex items-center justify-center gap-4 mb-5">
+          <svg class="w-12 h-12 animate-mickey-float" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="26" cy="28" r="18" fill="#C69C6D"/>
+            <circle cx="74" cy="28" r="18" fill="#C69C6D"/>
+            <circle cx="50" cy="58" r="28" fill="#C69C6D"/>
+            <polygon points="50,35 34,25 34,45" fill="#FFF8F0"/>
+            <polygon points="50,35 66,25 66,45" fill="#FFF8F0"/>
+            <circle cx="50" cy="35" r="5" fill="#4E2A1A"/>
+          </svg>
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-milkchoco/90 border border-caramel text-warmcream text-xs sm:text-sm font-semibold tracking-wider uppercase shadow-md">
+            <span>🤎</span>
+            <span>Cozy Chocolate Scrapbook</span>
+            <span>🧸</span>
+          </span>
+          <svg class="w-12 h-12 animate-mickey-float" style="animation-delay: 1s;" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="26" cy="28" r="18" fill="#C69C6D"/>
+            <circle cx="74" cy="28" r="18" fill="#C69C6D"/>
+            <circle cx="50" cy="58" r="28" fill="#C69C6D"/>
+            <polygon points="50,35 34,25 34,45" fill="#FFF8F0"/>
+            <polygon points="50,35 66,25 66,45" fill="#FFF8F0"/>
+            <circle cx="50" cy="35" r="5" fill="#4E2A1A"/>
+          </svg>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold text-cream drop-shadow-lg leading-tight mb-4">
+          Selamat Hari Ibu,<br>
+          <span class="font-hand text-5xl sm:text-7xl md:text-8xl text-caramel">Bunda Siti Masitoh 🤎</span>
+        </h1>
+
+        <p class="text-base sm:text-lg md:text-xl text-warmcream/90 leading-relaxed max-w-2xl mx-auto mb-9 font-medium">
+          Hadiah kecil &amp; manis dari <strong class="text-caramel">Sabiq (8 bulan)</strong> yang masih belajar bilang <em>'Bunda'</em>, diwakili sama <strong class="text-caramel">Ayah (Charel)</strong>.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="#surat-manis" class="px-7 py-3 rounded-full bg-caramel text-darkchoco font-display font-semibold shadow-lg hover:bg-warmcream hover:-translate-y-0.5 transition-all">
+            Baca Surat dari Sabiq 💌
+          </a>
+          <a href="#galeri-scrapbook" class="px-7 py-3 rounded-full bg-milkchoco/90 text-cream border-2 border-caramel/70 font-display font-semibold shadow-md hover:bg-cocoachoco hover:-translate-y-0.5 transition-all">
+            Buka Galeri Kenangan 📸
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. SURAT MENYENTUH DARI SABIQ & AYAH -->
+    <section id="surat-manis" class="py-16 px-4 sm:px-6">
+      <div class="reveal max-w-3xl mx-auto choco-letter-board relative">
+        <!-- Cute Bear Peeking on Corner -->
+        <div class="hidden sm:block absolute -top-14 -right-6 animate-bear-sway" aria-hidden="true">
+          <svg class="w-24 h-24 drop-shadow-xl" viewBox="0 0 120 120">
+            <circle cx="34" cy="34" r="14" fill="#6F4E37"/>
+            <circle cx="34" cy="34" r="8" fill="#D7BFA9"/>
+            <circle cx="86" cy="34" r="14" fill="#6F4E37"/>
+            <circle cx="86" cy="34" r="8" fill="#D7BFA9"/>
+            <circle cx="60" cy="52" r="27" fill="#6F4E37"/>
+            <ellipse cx="60" cy="60" rx="12" ry="9" fill="#F5E6D3"/>
+            <ellipse cx="60" cy="57" rx="4.5" ry="3.2" fill="#2C1810"/>
+            <path d="M55 62 Q60 66 65 62" stroke="#2C1810" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="50" cy="48" r="3.4" fill="#2C1810"/>
+            <circle cx="70" cy="48" r="3.4" fill="#2C1810"/>
+            <circle cx="43" cy="57" r="3.5" fill="#C69C6D" opacity="0.6"/>
+            <circle cx="77" cy="57" r="3.5" fill="#C69C6D" opacity="0.6"/>
+          </svg>
+        </div>
+
+        <div class="choco-letter-paper p-7 sm:p-11 md:p-12">
+          <div class="text-center mb-7">
+            <span class="inline-block px-4 py-1 rounded-full bg-warmcream border border-caramel/60 text-cocoachoco text-xs font-bold uppercase tracking-widest mb-3">
+              22 Desember 2026 &bull; Surat Spesial
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-darkchoco">
+              Pesan Manis dari Sabiq &amp; Ayah
+            </h2>
+          </div>
+
+          <div class="space-y-4 sm:space-y-5 text-sm sm:text-base md:text-lg text-milkchoco leading-relaxed font-medium">
+            <p class="font-hand text-3xl sm:text-4xl text-darkchoco font-bold">
+              Hai Bunda Siti Masitoh tersayang…
+            </p>
+
+            <p>
+              Bunda, sekarang Sabiq baru umur <strong>8 bulan</strong>. Sabiq belum bisa ngomong panjang-panjang, bisanya baru ketawa-ketawa, ngoceh <em>“ma-ma-ba-ba”</em>, sama minta digendong terus kalau kangen Bunda. Jadi hari ini, <strong>Ayah Charel</strong> bantuin Sabiq nulis surat manis ini buat Bunda.
+            </p>
+
+            <p>
+              Terima kasih ya Bunda sudah selalu sabar nemenin Sabiq main, sabar bangunin malam-malam, sabar menyusui, dan selalu kasih pelukan paling hangat buat Sabiq. Bunda itu kayak coklat hangat di hari hujan—bikin Sabiq tenang, nyaman, dan selalu pengen deket-deket.
+            </p>
+
+            <p>
+              Dari Ayah juga: <strong>Terima kasih banyak, Sayang.</strong> Ayah bangga dan bersyukur banget punya istri dan ibu sehebat kamu untuk Sabiq. Semoga Bunda selalu sehat, panjang umur, makin bahagia, dan nggak pernah lupa kalau Ayah &amp; Sabiq sayang banget sama Bunda.
+            </p>
+
+            <div class="bg-warmcream/80 border-l-4 border-cocoachoco rounded-r-2xl p-4 sm:p-5 font-hand text-2xl sm:text-3xl text-darkchoco font-bold">
+              “Nanti kalau Sabiq udah gede, Sabiq mau beliin Bunda coklat paling banyak sedunia! 🤎🧸”
+            </div>
+
+            <p class="pt-2 text-right font-hand text-3xl sm:text-4xl text-cocoachoco font-bold">
+              Peluk paling kencang,<br>
+              <span class="text-darkchoco">Sabiq (8 Bulan) &amp; Ayah Charel</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GALERI KENANGAN MANIS (10 FOTO SCRAPBOOK) -->
+    <section id="galeri-scrapbook" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="reveal text-center mb-12">
+        <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-milkchoco border border-caramel/50 text-caramel text-xs font-bold uppercase tracking-widest mb-3">
+          <span>📸</span> Album Kenangan Manis
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-cream mb-3">
+          10 Momen Favorit Kita
+        </h2>
+        <p class="text-sm sm:text-base text-mocha max-w-xl mx-auto">
+          Klik foto mana saja untuk melihat lebih dekat dalam bingkai kenangan coklat kita.
+        </p>
+      </div>
+
+      <div id="scrapbook-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-9 sm:gap-10">
+        <!-- Cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- 5. TOMBOL KEJUTAN: PELUK VIRTUAL DARI SABIQ -->
+    <section class="py-16 px-4 sm:px-6 text-center">
+      <div class="reveal max-w-xl mx-auto bg-milkchoco/90 backdrop-blur-sm rounded-[32px] p-8 sm:p-10 shadow-2xl border-2 border-caramel/60">
+        <p class="text-xs uppercase tracking-[0.22em] text-caramel font-bold mb-2">
+          Kejutan Kecil
+        </p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-cream mb-3">
+          Peluk Virtual dari Sabiq 🧸
+        </h2>
+        <p class="text-sm sm:text-base text-warmcream/85 mb-7">
+          Kalau Bunda lagi capek atau butuh energi manis, tekan tombol di bawah ini ya!
+        </p>
+
+        <button id="virtual-hug-btn" class="px-8 py-4 rounded-full bg-gradient-to-r from-caramel via-warmcream to-caramel text-darkchoco font-display font-bold text-base shadow-xl hover:scale-105 active:scale-95 transition-transform duration-300 flex items-center justify-center gap-2 mx-auto cursor-pointer">
+          <span>Kirim Peluk Virtual untuk Bunda</span>
+          <span aria-hidden="true">🧸🤎</span>
+        </button>
+
+        <p id="hug-counter" class="text-xs text-mocha mt-4 font-semibold">
+          Sudah dipeluk Sabiq: 0 kali hari ini
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. FOOTER MANIS -->
+    <footer class="py-10 px-6 text-center border-t border-caramel/30 bg-darkchoco/80 backdrop-blur-sm">
+      <div class="flex items-center justify-center gap-4 mb-3">
+        <!-- Mini Mickey Icon -->
+        <svg class="w-8 h-8 opacity-90" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="26" cy="28" r="18" fill="#C69C6D"/>
+          <circle cx="74" cy="28" r="18" fill="#C69C6D"/>
+          <circle cx="50" cy="58" r="28" fill="#C69C6D"/>
+        </svg>
+        <span class="text-2xl" aria-hidden="true">🧸</span>
+        <svg class="w-8 h-8 opacity-90" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="26" cy="28" r="18" fill="#C69C6D"/>
+          <circle cx="74" cy="28" r="18" fill="#C69C6D"/>
+          <circle cx="50" cy="58" r="28" fill="#C69C6D"/>
+        </svg>
+      </div>
+      <p class="font-hand text-3xl text-caramel font-bold mb-1">Selamat Hari Ibu, Bunda Siti Masitoh</p>
+      <p class="text-xs sm:text-sm text-mocha">
+        Dibuat penuh cinta oleh Ayah &amp; Sabiq &bull; 22 Desember 2026
+      </p>
+    </footer>
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-darkchoco/90 backdrop-blur-sm hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
+    <div class="relative max-w-2xl w-full bg-cream text-darkchoco rounded-3xl p-4 sm:p-5 shadow-2xl border-4 border-caramel">
+      <button id="lightbox-close" aria-label="Tutup foto" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-milkchoco text-cream border-2 border-caramel font-bold shadow-lg hover:bg-cocoachoco transition-colors flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+      <div class="overflow-hidden rounded-2xl bg-warmcream flex items-center justify-center max-h-[70vh]">
+        <img id="lightbox-img" src="" alt="" class="w-full h-auto max-h-[70vh] object-contain">
+      </div>
+      <p id="lightbox-caption" class="mt-4 text-center font-hand text-2xl sm:text-3xl text-milkchoco font-bold px-2"></p>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE -->
+  <div id="hug-toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[70] opacity-0 pointer-events-none translate-y-[-16px] max-w-sm w-[92%] bg-cream text-darkchoco border-4 border-caramel rounded-3xl p-4 shadow-2xl text-center">
+    <p class="text-2xl mb-1">🧸 🤎 ✨</p>
+    <p class="font-display font-bold text-darkchoco text-base sm:text-lg">Sabiq peluk Bunda yang paling kencang! 🧸🤎</p>
+    <p class="text-xs text-cocoachoco mt-1 font-semibold">Sayang Bunda selalu — dari Sabiq &amp; Ayah Charel</p>
+  </div>
+
+  <!-- FLOATING CHOCOLATE MUSIC BUTTON -->
+  <button id="music-toggle" aria-label="Putar atau jeda lagu Percayalah" title="Play / Pause: Percayalah — Afgan & Raisa" class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full bg-gradient-to-r from-milkchoco to-darkchoco text-caramel border-2 border-caramel shadow-2xl flex items-center gap-2.5 hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+    <svg id="music-icon" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+    </svg>
+    <span id="music-label" class="text-xs sm:text-sm font-display font-semibold text-cream whitespace-nowrap">
+      Percayalah — Afgan &amp; Raisa
+    </span>
+  </button>
+
+  <script>
+    // =========================================================================
+    // 2. HTML5 AUDIO PLAYER — AFGAN & RAISA: PERCAYALAH (percayalah.mp3)
+    // =========================================================================
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggleBtn = document.getElementById('music-toggle');
+    const musicIcon = document.getElementById('music-icon');
+    const musicLabel = document.getElementById('music-label');
+    let isPlaying = false;
+
+    function updateMusicUI(playing) {
+      isPlaying = playing;
+      if (playing) {
+        musicIcon.classList.add('animate-spin-slow');
+        musicLabel.textContent = '⏸ Percayalah — Afgan & Raisa';
+      } else {
+        musicIcon.classList.remove('animate-spin-slow');
+        musicLabel.textContent = '▶ Percayalah — Afgan & Raisa';
+      }
+    }
+
+    function startMusic() {
+      if (!bgMusic) return;
+      bgMusic.play()
+        .then(() => {
+          updateMusicUI(true);
+        })
+        .catch((err) => {
+          console.warn('Autoplay diblokir browser atau file percayalah.mp3 belum ditemukan:', err);
+          updateMusicUI(false);
+        });
+    }
+
+    function pauseMusic() {
+      if (!bgMusic) return;
+      bgMusic.pause();
+      updateMusicUI(false);
+    }
+
+    musicToggleBtn.addEventListener('click', () => {
+      if (isPlaying) pauseMusic();
+      else startMusic();
+    });
+
+    // Splash Screen Open Gift Button
+    document.getElementById('open-gift-btn').addEventListener('click', () => {
+      document.getElementById('splash-screen').classList.add('hidden-splash');
+      startMusic();
+      triggerBurst(window.innerWidth / 2, window.innerHeight / 2, 38);
+    });
+
+    // =========================================================================
+    // 3. SCROLL REVEAL
+    // =========================================================================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // =========================================================================
+    // 4. FLOATING CHOCOLATE HEARTS, CHOCO CHIPS & MICKEY SILHOUETTES CANVAS
+    // =========================================================================
+    const chocoCanvas = document.getElementById('chocoCanvas');
+    const cCtx = chocoCanvas.getContext('2d');
+    let floaters = [];
+
+    const burstCanvas = document.getElementById('burstCanvas');
+    const bCtx = burstCanvas.getContext('2d');
+    let burstParticles = [];
+
+    function resizeCanvases() {
+      chocoCanvas.width = window.innerWidth;
+      chocoCanvas.height = window.innerHeight;
+      burstCanvas.width = window.innerWidth;
+      burstCanvas.height = window.innerHeight;
+    }
+
+    function createFloater() {
+      const types = ['chip', 'heart', 'mickey'];
+      return {
+        x: Math.random() * chocoCanvas.width,
+        y: chocoCanvas.height + 20,
+        size: 6 + Math.random() * 10,
+        speedY: 0.45 + Math.random() * 0.85,
+        speedX: (Math.random() - 0.5) * 0.45,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.02,
+        opacity: 0.25 + Math.random() * 0.38,
+        type: types[Math.floor(Math.random() * types.length)],
+        color: ['#C69C6D', '#D7BFA9', '#8B5A2B', '#F5E6D3'][Math.floor(Math.random() * 4)]
+      };
+    }
+
+    function initFloaters() {
+      floaters = Array.from({ length: 32 }, () => {
+        const f = createFloater();
+        f.y = Math.random() * chocoCanvas.height;
+        return f;
+      });
+    }
+
+    function drawFloaters() {
+      cCtx.clearRect(0, 0, chocoCanvas.width, chocoCanvas.height);
+      floaters.forEach((f, i) => {
+        f.y -= f.speedY;
+        f.x += f.speedX + Math.sin(f.angle) * 0.25;
+        f.angle += f.spin;
+
+        cCtx.save();
+        cCtx.translate(f.x, f.y);
+        cCtx.rotate(f.angle);
+        cCtx.globalAlpha = f.opacity;
+        cCtx.fillStyle = f.color;
+
+        if (f.type === 'chip') {
+          cCtx.beginPath();
+          cCtx.arc(0, 0, f.size * 0.45, 0, Math.PI * 2);
+          cCtx.fill();
+        } else if (f.type === 'heart') {
+          const s = f.size * 0.65;
+          cCtx.beginPath();
+          cCtx.moveTo(0, s * 0.3);
+          cCtx.bezierCurveTo(-s, -s * 0.5, -s * 1.2, s * 0.8, 0, s * 1.5);
+          cCtx.bezierCurveTo(s * 1.2, s * 0.8, s, -s * 0.5, 0, s * 0.3);
+          cCtx.fill();
+        } else {
+          // Tiny Mickey silhouette
+          const r = f.size * 0.55;
+          cCtx.beginPath();
+          cCtx.arc(0, 0, r, 0, Math.PI * 2);
+          cCtx.arc(-r * 0.85, -r * 0.85, r * 0.6, 0, Math.PI * 2);
+          cCtx.arc(r * 0.85, -r * 0.85, r * 0.6, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+        cCtx.restore();
+
+        if (f.y < -30) floaters[i] = createFloater();
+      });
+      requestAnimationFrame(drawFloaters);
+    }
+
+    // =========================================================================
+    // 5. PELUK VIRTUAL BURST
+    // =========================================================================
+    let hugCount = 0;
+    let toastTimer = null;
+    const burstEmojis = ['🤎', '🧸', '🍫', '✨', '🍩', '🤍'];
+
+    function triggerBurst(originX, originY, count = 34) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 8;
+        burstParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          emoji: burstEmojis[Math.floor(Math.random() * burstEmojis.length)],
+          size: 18 + Math.random() * 14,
+          life: 1,
+          gravity: 0.16
+        });
+      }
+    }
+
+    function drawBurst() {
+      bCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+      burstParticles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.life -= 0.015;
+        if (p.life <= 0) {
+          burstParticles.splice(idx, 1);
+          return;
+        }
+        bCtx.save();
+        bCtx.globalAlpha = Math.max(0, p.life);
+        bCtx.font = `${p.size}px serif`;
+        bCtx.textAlign = 'center';
+        bCtx.fillText(p.emoji, p.x, p.y);
+        bCtx.restore();
+      });
+      requestAnimationFrame(drawBurst);
+    }
+
+    document.getElementById('virtual-hug-btn').addEventListener('click', (e) => {
+      hugCount++;
+      document.getElementById('hug-counter').textContent = `Sudah dipeluk Sabiq: ${hugCount} kali hari ini`;
+      const rect = e.currentTarget.getBoundingClientRect();
+      triggerBurst(rect.left + rect.width / 2, rect.top, 36);
+
+      const toast = document.getElementById('hug-toast');
+      toast.classList.remove('opacity-0', 'translate-y-[-16px]');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-[-16px]');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3300);
+    });
+
+    window.addEventListener('resize', resizeCanvases);
+    window.onload = function () {
+      resizeCanvases();
+      initFloaters();
+      drawFloaters();
+      drawBurst();
+    };
+  </script>
+</body>
+</html>
